@@ -32,3 +32,7 @@ installs the `xio` command from the checkout, so an edit is live without a relea
 
 Bump `version` in `pyproject.toml`, then publish a GitHub release:
 `python-publish-pypi.yaml` builds the package and uploads it to PyPI.
+
+## Pull requests
+
+- Title a pull request as a Conventional Commit, `<type>(<scope>): <summary>`; a squash merge makes it the commit title.
