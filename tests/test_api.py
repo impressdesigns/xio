@@ -77,7 +77,7 @@ def test_input_sends_the_file_as_the_body(server: Server, tmp_path: Path) -> Non
     payload = tmp_path / "payload.json"
     payload.write_text('{"tasks": [1, 2]}')
 
-    result = runner.invoke(app, ["api", "/tasks/bulk", "--input", str(payload), "-f", "dry_run=1"])
+    result = runner.invoke(app, ["api", "/platform/tasks/bulk", "--input", str(payload), "-f", "dry_run=1"])
 
     assert result.exit_code == 0
     seen = server.requests[0]

@@ -32,7 +32,7 @@ def session(name: str) -> niquests.Session:
 def items(path: str, *, service: str | None = None, **params: object) -> Iterator[Any]:
     """Yield every item of the list at ``path``, fetching each page as it is needed.
 
-    Keyword arguments are the query string: ``items("/sales-orders/", limit=500, status="open")``.
+    Keyword arguments are the query string: ``items("/sales/orders/", limit=500, status="open")``.
     """
     from xio import api  # noqa: PLC0415 -- importing xio must not import an HTTP stack
 
