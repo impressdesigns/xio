@@ -107,7 +107,7 @@ def test_a_failed_response_raises_with_its_body(core: Server) -> None:
     core.handler = lambda _: (404, {"detail": "No such order."})
 
     with pytest.raises(niquests.HTTPError, match=r"404 from GET .*No such order") as raised:
-        xio.core.get("/sales-orders/1")
+        xio.core.get("/sales/orders/1")
 
     assert raised.value.response is not None
     assert raised.value.response.json() == {"detail": "No such order."}

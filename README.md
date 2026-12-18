@@ -30,7 +30,7 @@ from xio import core, items
 
 me = core.get("/me").json()
 
-for order in items("/sales-orders/", limit=500):
+for order in items("/sales/orders/", limit=500):
     print(order["number"])
 ```
 
