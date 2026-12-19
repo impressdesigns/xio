@@ -5,6 +5,10 @@ from urllib.parse import urlsplit
 
 from xio.config import Config
 
+CORE_API_VERSION = "2027-01-01"
+"""Core's strict version: old paths are gone, a person's checked write needs ``If-Match``, a
+DELETE answers 204 and queued work answers 202. ``-H Core-Api-Version:...`` asks for another."""
+
 
 @dataclass(frozen=True, slots=True)
 class Service:
@@ -13,9 +17,14 @@ class Service:
     name: str
     base_url: str
     scope: str
+    api_version: str | None = None
+    """The ``Core-Api-Version`` every request asks for, when the service has dated versions."""
 
 
-SERVICES = {service.name: service for service in (Service("core", Config.core_url.rstrip("/"), Config.core_scope),)}
+SERVICES = {
+    service.name: service
+    for service in (Service("core", Config.core_url.rstrip("/"), Config.core_scope, CORE_API_VERSION),)
+}
 
 
 class UnknownServiceError(LookupError):
