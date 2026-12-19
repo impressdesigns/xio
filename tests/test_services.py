@@ -2,7 +2,7 @@
 
 import pytest
 
-from xio import services
+from xio import client, services
 
 
 def test_a_path_goes_to_the_default_service() -> None:
@@ -50,3 +50,15 @@ def test_an_unknown_service_is_refused() -> None:
     """A misspelled service names the ones that exist."""
     with pytest.raises(services.UnknownServiceError, match="core"):
         services.by_name("nope")
+
+
+def test_core_asks_for_its_strict_version() -> None:
+    """Every Core request carries the strict version."""
+    assert services.by_name("core").api_version == services.CORE_API_VERSION
+    assert client.anonymous(services.by_name("core")).headers["Core-Api-Version"] == "2027-01-01"
+
+
+def test_a_service_without_versions_sends_no_version_header() -> None:
+    """Another service gets no Core version header."""
+    other = services.Service("other", "https://other.test", "https://other.test/.default")
+    assert "Core-Api-Version" not in client.anonymous(other).headers

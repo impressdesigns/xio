@@ -20,7 +20,10 @@ REPEATABLE_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PUT", "DELETE"})
 
 def anonymous(service: Service) -> niquests.Session:
     """Return a session for ``service`` that sends no token."""
-    return niquests.Session(base_url=service.base_url, timeout=Config.timeout_seconds)
+    session = niquests.Session(base_url=service.base_url, timeout=Config.timeout_seconds)
+    if service.api_version is not None:
+        session.headers["Core-Api-Version"] = service.api_version
+    return session
 
 
 def signed_in(service: Service) -> niquests.Session:

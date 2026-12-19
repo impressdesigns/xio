@@ -4,9 +4,9 @@ A command-line data helper for Core.
 
 ```powershell
 xio api /me                                         # an authenticated GET to Core
-xio api /sales-orders/ -X GET -f limit=500 --paginate --jq '.items[].number'
+xio api /sales/orders/ -X GET -f limit=500 --paginate --jq '.items[].number'
 xio api /things/ -f name=Widget -F count=3          # fields with no -X are POSTed as JSON
-xio api /things/1 -X PATCH --input changes.json     # a body from a file, or - for stdin
+xio api /things/1 -X PATCH --input changes.json -H 'If-Match: W/"..."'  # a body from a file, or - for stdin
 
 xio run script.py --its-own --options           # a script, in Xio's environment
 
@@ -19,6 +19,10 @@ xio doctor        # environment report as JSON
 `xio api` takes the options of `gh api`: `-X`, `-f`, `-F`, `-H`, `--input`, `--paginate`, `--jq` and
 `--include`. Fields are the query string of a GET and the JSON body of anything else. A failed
 request prints the response body and exits non-zero.
+
+Every Core request asks for Core's strict API version (`Core-Api-Version: 2027-01-01`). On it, a
+person's change to a record needs the `ETag` of the read it is based on as `If-Match` (read it with
+`--include`), and a DELETE answers 204 with no body.
 
 ## Scripts
 
