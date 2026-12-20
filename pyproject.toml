@@ -18,7 +18,7 @@ dependencies = [
 xio = "xio.cli.app:app"
 
 [build-system]
-requires = ["flit-core>=4.2.0"]
+requires = ["flit_core>=4.2,<5"]
 build-backend = "flit_core.buildapi"
 
 [tool.flit.module]
@@ -44,6 +44,11 @@ dev = [
     # Tests
     "coverage>=7.16.2",
     "pytest>=9.1.1",
+]
+release = [
+    # PyPA build and the build backend, run without isolation by the publish workflow
+    "build>=1.6.1",
+    "flit-core>=4.2.0",
 ]
 
 [tool.ruff]
